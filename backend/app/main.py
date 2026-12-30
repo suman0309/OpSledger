@@ -10,8 +10,23 @@ from app.routers.agent import router as agent_router
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="OpsLedger API", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True,
-                   allow_methods=["*"], allow_headers=["*"])
+
+
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://op-sledger.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+
 app.include_router(ops_router)
 
 app.include_router(knowledge_router)
