@@ -8,6 +8,12 @@ DATABASE_URL = os.getenv(
     "sqlite:///./opsledger.db"
 )
 
+# Render may provide postgres://; SQLAlchemy expects postgresql://
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql://", 1
+    )
+
 connect_args = (
     {"check_same_thread": False}
     if DATABASE_URL.startswith("sqlite")
@@ -16,10 +22,10 @@ connect_args = (
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args=connect_args
+    connect_args=connect_args,
+    pool_pre_ping=True
 )
 
-# Enable SQLite foreign key enforcement
 if DATABASE_URL.startswith("sqlite"):
 
     @event.listens_for(engine, "connect")
